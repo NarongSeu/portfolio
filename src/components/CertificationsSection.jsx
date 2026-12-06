@@ -103,12 +103,12 @@ export default function CertificationsSection({ isDark }) {
 
                 {/* Subtle Gradient Overlay & Zoom Prompt */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060b16]/85 via-transparent to-black/20" />
-                <div className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/45 bg-[#060b16]/85 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-emerald-300 backdrop-blur-md">
+                <div className="absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/45 bg-[#060b16]/85 px-2.5 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider text-emerald-300 backdrop-blur-md sm:top-3.5 sm:left-3.5 sm:px-3 sm:py-1 sm:text-[10px]">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
                   {cert.status}
                 </div>
-                <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/35 bg-[#060b16]/90 px-3 py-1.5 font-mono text-[11px] font-semibold text-sky-300 shadow-lg backdrop-blur-md transition group-hover:border-sky-400 group-hover:text-white">
-                  <Expand className="h-3.5 w-3.5" />
+                <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 rounded-lg border border-sky-400/35 bg-[#060b16]/90 px-2.5 py-1 font-mono text-[10px] font-semibold text-sky-300 shadow-lg backdrop-blur-md transition group-hover:border-sky-400 group-hover:text-white sm:right-3.5 sm:bottom-3.5 sm:px-3 sm:py-1.5 sm:text-[11px]">
+                  <Expand className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   <span>Inspect Certificate</span>
                 </span>
               </button>

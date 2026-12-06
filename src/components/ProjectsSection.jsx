@@ -81,7 +81,7 @@ function MultiRepoMenu({ repos, isDark, buttonLabel = 'View Repo', buttonClassNa
       {open && (
         <div
           role="menu"
-          className={`absolute bottom-full left-0 z-30 mb-2 w-72 overflow-hidden rounded-xl border p-1.5 shadow-2xl backdrop-blur-xl ${
+          className={`absolute bottom-full left-0 z-30 mb-2 w-64 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-xl border p-1.5 shadow-2xl backdrop-blur-xl sm:w-72 ${
             isDark
               ? 'border-sky-400/35 bg-[#0a1326]/95 text-slate-100'
               : 'border-slate-200 bg-white text-slate-900'
@@ -168,7 +168,7 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
 
               <div className="grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr]">
                 {/* Left Details */}
-                <div>
+                <div className="min-w-0">
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-2.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-500">
@@ -312,9 +312,9 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                 </div>
 
                 {/* Right: macOS Browser Preview Window */}
-                <div className="overflow-hidden rounded-2xl border border-sky-400/25 bg-[#070d1c] shadow-2xl">
-                  <div className="flex items-center justify-between border-b border-sky-400/15 bg-[#0a1326] px-4 py-2.5">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                <div className="min-w-0 overflow-hidden rounded-2xl border border-sky-400/25 bg-[#070d1c] shadow-2xl">
+                  <div className="flex items-center justify-between gap-2 border-b border-sky-400/15 bg-[#0a1326] px-4 py-2.5">
+                    <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
                       <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
                       <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                       <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
@@ -323,15 +323,15 @@ export default function ProjectsSection({ isDark, onSelectProject }) {
                       href={featuredProject.liveUrl || featuredProject.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-md border border-sky-400/15 bg-[#060b16] px-3 py-1 font-mono text-[11px] text-slate-300 transition hover:border-sky-400/45 hover:text-sky-300"
+                      className="inline-flex min-w-0 items-center gap-1.5 rounded-md border border-sky-400/15 bg-[#060b16] px-2.5 py-1 font-mono text-[10.5px] text-slate-300 transition hover:border-sky-400/45 hover:text-sky-300 sm:px-3 sm:text-[11px]"
                     >
-                      <Lock className="h-3 w-3 text-emerald-400" />
-                      <span>{featuredProject.domainLabel}</span>
+                      <Lock className="h-3 w-3 shrink-0 text-emerald-400" />
+                      <span className="truncate">{featuredProject.domainLabel}</span>
                     </a>
-                    <span className="w-8" aria-hidden="true" />
+                    <span className="hidden w-8 sm:block" aria-hidden="true" />
                   </div>
 
-                  <div className="bg-square-grid relative flex min-h-[250px] flex-col items-center justify-center p-8 sm:min-h-[280px]">
+                  <div className="bg-square-grid relative flex min-h-[210px] flex-col items-center justify-center p-6 sm:min-h-[280px] sm:p-8">
                     <ProjectEmblem project={featuredProject} />
                   </div>
 

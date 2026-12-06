@@ -106,7 +106,7 @@ export default function MissionBriefing({
           />
 
           {/* Main Orbital Stage */}
-          <div className="bg-square-grid relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden px-6 py-16 text-center sm:min-h-[550px]">
+          <div className="bg-square-grid relative flex min-h-[460px] flex-col items-center justify-center overflow-hidden px-4 py-12 text-center sm:min-h-[550px] sm:px-6 sm:py-16">
             {/* Top-Left & Top-Right Subtle HUD Readouts */}
             <div
               aria-hidden="true"
@@ -262,7 +262,7 @@ export default function MissionBriefing({
               {/* 3-Line Display Headline */}
               <motion.h2
                 variants={itemVariants}
-                className="text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl md:text-[3.45rem]"
+                className="text-3xl leading-[1.15] font-extrabold tracking-tight sm:text-5xl md:text-[3.45rem]"
               >
                 <span className="block text-white">{PROFILE.name}</span>
                 <span className="mt-1 block text-slate-400">
@@ -354,7 +354,7 @@ export default function MissionBriefing({
           {/* Bottom Telemetry Status Bar */}
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-cyan-500/15 bg-[#050912]/95 px-5 py-3 font-mono text-[11px] tracking-widest text-slate-400 uppercase sm:px-7"
+            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-t border-cyan-500/15 bg-[#050912]/95 px-4 py-3 font-mono text-[10px] tracking-widest text-slate-400 uppercase sm:gap-x-6 sm:px-7 sm:text-[11px]"
           >
             <span className="inline-flex items-center gap-2 text-slate-200">
               <span className="relative flex h-2 w-2">

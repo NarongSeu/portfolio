@@ -425,7 +425,7 @@ export default function AboutSection({ isDark, onOpenResume }) {
               </svg>
 
               {/* Rotating Radar Sweep */}
-              <div className="animate-radar pointer-events-none absolute top-1/2 left-1/2 h-[356px] w-[356px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_0deg,rgba(56,189,248,0.14),transparent_26%)]" />
+              <div className="animate-radar pointer-events-none absolute top-1/2 left-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[conic-gradient(from_0deg,rgba(56,189,248,0.14),transparent_26%)]" />
 
               {/* Center Hub Node */}
               <div
@@ -459,16 +459,18 @@ export default function AboutSection({ isDark, onOpenResume }) {
                       }`}
                     >
                       <div
-                        className={`grid h-11 w-11 place-items-center rounded-2xl border bg-white transition-all sm:h-12 sm:w-12 ${
+                        className={`grid h-9 w-9 place-items-center rounded-xl border bg-white transition-all sm:h-12 sm:w-12 sm:rounded-2xl ${
                           isSelected
                             ? 'border-sky-400 ring-2 ring-sky-400/80 shadow-[0_0_24px_rgba(56,189,248,0.45)]'
                             : 'border-white/80 shadow-[0_10px_25px_rgba(2,6,23,0.45)] group-hover:ring-2 group-hover:ring-sky-400/70'
                         }`}
                       >
-                        <DevOpsToolLogo id={node.id} />
+                        <div className="scale-[0.78] sm:scale-100">
+                          <DevOpsToolLogo id={node.id} />
+                        </div>
                       </div>
                       <span
-                        className={`whitespace-nowrap rounded-md border px-2 py-0.5 font-mono text-[11px] font-medium tracking-tight shadow-sm transition-colors ${
+                        className={`whitespace-nowrap rounded-md border px-1.5 py-0.5 font-mono text-[9.5px] font-medium tracking-tight shadow-sm transition-colors sm:px-2 sm:text-[11px] ${
                           isDark
                             ? isSelected
                               ? 'border-sky-400/45 bg-[#0a162b] text-sky-300'

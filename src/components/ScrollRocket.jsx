@@ -45,7 +45,7 @@ export default function ScrollRocket({ isDark, onLaunch }) {
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
-    <div className="fixed right-5 bottom-5 z-40 flex flex-col items-center gap-2 print:hidden sm:right-7 sm:bottom-7">
+    <div className="fixed right-3 bottom-3 z-40 flex origin-bottom-right scale-[0.78] flex-col items-center gap-2 print:hidden sm:right-7 sm:bottom-7 sm:scale-100">
       {/* Altitude / Scroll Telemetry Pill */}
       <span
         className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider backdrop-blur-md transition ${

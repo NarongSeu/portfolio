@@ -262,7 +262,7 @@ export default function TechStack({ isDark }) {
 
         <div className="grid items-start gap-5 lg:grid-cols-[205px_1fr]">
           {/* Left Category Tabs */}
-          <div className="flex flex-row gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+          <div className="flex flex-wrap gap-2 lg:flex-col">
             {TECH_STACK_TERMINAL.map((cat, idx) => {
               const isActive = idx === activeIndex;
               const pkgCount = String(cat.items.length).padStart(2, '0');
@@ -300,7 +300,7 @@ export default function TechStack({ isDark }) {
 
           {/* Right Interactive Terminal Window */}
           <div
-            className={`overflow-hidden rounded-2xl border shadow-2xl ${
+            className={`min-w-0 overflow-hidden rounded-2xl border shadow-2xl ${
               isDark
                 ? 'border-sky-400/20 bg-[#070e1d]/95 text-slate-100'
                 : 'border-slate-300 bg-[#0a1326] text-slate-100'
@@ -314,7 +314,7 @@ export default function TechStack({ isDark }) {
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               </div>
 
-              <span className="rounded-md border border-sky-400/15 bg-[#060b16] px-2.5 py-0.5 font-mono text-[10px] text-slate-400">
+              <span className="max-w-[140px] truncate rounded-md border border-sky-400/15 bg-[#060b16] px-2.5 py-0.5 font-mono text-[10px] text-slate-400 sm:max-w-none">
                 {activeCategory.path}
               </span>
 
@@ -353,15 +353,15 @@ export default function TechStack({ isDark }) {
                       </span>
                     </div>
 
-                    <div className="ml-auto flex items-center gap-4">
+                    <div className="ml-auto flex items-center gap-2 sm:gap-4">
                       {/* 10-Segment Level Bar */}
-                      <div className="flex items-center gap-[3px]" aria-label={`${item.segments} out of 10`}>
+                      <div className="flex items-center gap-[2.5px] sm:gap-[3px]" aria-label={`${item.segments} out of 10`}>
                         {Array.from({ length: 10 }, (_, idx) => {
                           const filled = idx < item.segments;
                           return (
                             <span
                               key={idx}
-                              className={`h-2.5 w-[5px] rounded-[1.5px] transition-all duration-150 ${
+                              className={`h-2 w-[3.5px] rounded-[1.5px] transition-all duration-150 sm:h-2.5 sm:w-[5px] ${
                                 filled
                                   ? 'bg-gradient-to-t from-blue-500 to-sky-400 shadow-[0_0_5px_rgba(56,189,248,0.45)] group-hover:from-sky-400 group-hover:to-cyan-300 group-hover:shadow-[0_0_9px_rgba(56,189,248,0.8)]'
                                   : 'bg-slate-800/90 group-hover:bg-slate-700'
@@ -371,7 +371,7 @@ export default function TechStack({ isDark }) {
                         })}
                       </div>
 
-                      <span className="w-20 text-right font-mono text-[9.5px] tracking-widest text-slate-500 transition-colors group-hover:text-slate-300">
+                      <span className="w-16 text-right font-mono text-[9px] tracking-widest text-slate-500 transition-colors group-hover:text-slate-300 sm:w-20 sm:text-[9.5px]">
                         {item.level}
                       </span>
                     </div>

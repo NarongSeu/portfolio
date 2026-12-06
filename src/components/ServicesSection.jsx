@@ -13,8 +13,6 @@ import {
 } from 'lucide-react';
 import { SERVICES } from '../data/portfolioData';
 
-const SPEC_FILTERS = ['All', 'Full-Stack & AI', 'DevOps & Cloud', 'Data & Security'];
-
 const SERVICE_ICONS = {
   '01': Code2,
   '02': GitBranch,
@@ -28,72 +26,32 @@ const SERVICE_ICONS = {
 };
 
 export default function ServicesSection({ isDark }) {
-  const [activeFilter, setActiveFilter] = useState('All');
   const [activeCode, setActiveCode] = useState('01');
-
-  const visibleServices =
-    activeFilter === 'All'
-      ? SERVICES
-      : SERVICES.filter((service) => service.category === activeFilter);
 
   return (
     <section id="services" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5">
-        {/* Header Row + Domain Filter Tabs */}
-        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <div className="mb-2.5 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.22em]">
-              <span className="text-sky-400">06</span>
-              <span className="h-px w-10 bg-sky-400/70" aria-hidden="true" />
-              <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
-                CORE CAPABILITIES
-              </span>
-            </div>
-            <h2 className="mb-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Specializations
-            </h2>
-            <p className={`text-sm sm:text-base ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
-              Clear, production-tested capabilities across full-stack delivery, DevOps automation,
-              cloud infrastructure, and platform security.
-            </p>
+        {/* Clean Header */}
+        <div className="mb-10 max-w-2xl">
+          <div className="mb-2.5 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.22em]">
+            <span className="text-sky-400">06</span>
+            <span className="h-px w-10 bg-sky-400/70" aria-hidden="true" />
+            <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>
+              CORE CAPABILITIES
+            </span>
           </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter specializations by domain"
-            className={`inline-flex flex-wrap items-center gap-1 rounded-xl border p-1 font-mono text-[11px] ${
-              isDark
-                ? 'border-sky-400/20 bg-[#081022]/90'
-                : 'border-slate-200 bg-white shadow-sm'
-            }`}
-          >
-            {SPEC_FILTERS.map((filter) => {
-              const selected = activeFilter === filter;
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  onClick={() => setActiveFilter(filter)}
-                  className={`rounded-lg px-3 py-1.5 transition ${
-                    selected
-                      ? 'bg-gradient-to-r from-sky-500 to-blue-600 font-semibold text-white shadow-[0_4px_14px_rgba(14,165,233,0.3)]'
-                      : isDark
-                        ? 'text-slate-400 hover:text-white'
-                        : 'text-slate-600 hover:text-slate-900'
-                  }`}
-                >
-                  {filter}
-                </button>
-              );
-            })}
-          </div>
+          <h2 className="mb-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+            Specializations
+          </h2>
+          <p className={`text-sm sm:text-base ${isDark ? 'text-slate-300' : 'text-slate-600'}`}>
+            Clear, production-tested capabilities across full-stack delivery, DevOps automation,
+            cloud infrastructure, and platform security.
+          </p>
         </div>
 
         {/* High-Contrast 3x3 Numbered Grid */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visibleServices.map((service) => {
+          {SERVICES.map((service) => {
             const isHighlighted = activeCode === service.code;
             const Icon = SERVICE_ICONS[service.code] || Code2;
             return (

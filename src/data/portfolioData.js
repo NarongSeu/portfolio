@@ -521,7 +521,6 @@ export const CERTIFICATIONS = [
 export const SERVICES = [
   {
     code: '01',
-    category: 'Full-Stack & AI',
     title: 'Full-Stack Development',
     description:
       'End-to-end web applications from pixel-perfect UIs to robust backend services. Type-safe by default, scalable from day one.',
@@ -529,7 +528,6 @@ export const SERVICES = [
   },
   {
     code: '02',
-    category: 'DevOps & Cloud',
     title: 'DevOps & CI/CD Automation',
     description:
       'Production-grade pipelines that build, test, scan, and ship on every push. GitOps workflows with policy-driven deploys.',
@@ -537,7 +535,6 @@ export const SERVICES = [
   },
   {
     code: '03',
-    category: 'DevOps & Cloud',
     title: 'Container Orchestration',
     description:
       'Dockerizing apps and orchestrating them on Kubernetes — Helm charts, autoscaling, and zero-downtime rolling updates.',
@@ -545,7 +542,6 @@ export const SERVICES = [
   },
   {
     code: '04',
-    category: 'DevOps & Cloud',
     title: 'Cloud Infrastructure',
     description:
       'Scalable, cost-efficient cloud architecture on Google Cloud (GCP) and DigitalOcean with infrastructure as code.',
@@ -553,7 +549,6 @@ export const SERVICES = [
   },
   {
     code: '05',
-    category: 'Full-Stack & AI',
     title: 'API & WebSocket Engineering',
     description:
       'Designing clean REST APIs and real-time WebSocket layers — the kind of services that power live multiplayer apps.',
@@ -561,7 +556,6 @@ export const SERVICES = [
   },
   {
     code: '06',
-    category: 'Data & Security',
     title: 'Database Engineering',
     description:
       'Schema design, query optimization, and caching strategies. Single-instance or HA cluster setups, with sane backups.',
@@ -569,7 +563,6 @@ export const SERVICES = [
   },
   {
     code: '07',
-    category: 'Data & Security',
     title: 'Monitoring & Observability',
     description:
       'Dashboards, log aggregation, and alerting — so you find out about issues from a graph, not from your users.',
@@ -577,7 +570,6 @@ export const SERVICES = [
   },
   {
     code: '08',
-    category: 'Data & Security',
     title: 'Security & Authentication',
     description:
       'Role-based access control, vaulted secrets, and image scanning. Locked down before it ships, audited after.',
@@ -585,7 +577,6 @@ export const SERVICES = [
   },
   {
     code: '09',
-    category: 'Full-Stack & AI',
     title: 'AI Integration',
     description:
       'Embedding intelligent features — recommendations, chatbots, content generation — into production applications.',

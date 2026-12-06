@@ -141,9 +141,9 @@ export default function ContactSection({ isDark }) {
             </div>
           </div>
 
-          <div className="grid gap-9 p-6 sm:p-9 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="grid gap-9 p-5 sm:p-9 lg:grid-cols-[1.05fr_0.95fr]">
             {/* Left: Heading, Topic Selector, Direct Email & Channels */}
-            <div className="flex flex-col justify-between gap-7">
+            <div className="flex min-w-0 flex-col justify-between gap-7">
               <div>
                 <div className="mb-3 flex items-center gap-3 font-mono text-[11px] font-semibold tracking-[0.22em]">
                   <span className="text-sky-400">07</span>
@@ -309,7 +309,7 @@ export default function ContactSection({ isDark }) {
             {/* Right: Terminal-Framed Dispatch Form */}
             <form
               onSubmit={handleSubmit}
-              className={`flex flex-col overflow-hidden rounded-2xl border shadow-xl ${
+              className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border shadow-xl ${
                 isDark ? 'border-sky-400/20 bg-[#070e1d]/95' : 'border-slate-200 bg-white'
               }`}
             >

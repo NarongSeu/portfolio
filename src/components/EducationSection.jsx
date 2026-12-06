@@ -68,11 +68,11 @@ function TimelineCard({ edu, index, isDark, activeId, onActivate }) {
   return (
     <div
       ref={cardRef}
-      className="relative grid items-center pl-12 md:grid-cols-2 md:gap-14 md:pl-0"
+      className="relative grid items-center pl-9 md:grid-cols-2 md:gap-14 md:pl-0"
     >
       {/* Illuminated Timeline Milestone Node */}
       <div
-        className={`absolute top-8 left-4 z-10 grid h-8 w-8 -translate-x-1/2 place-items-center rounded-full border font-mono text-[10px] font-bold transition-all duration-500 md:left-1/2 ${
+        className={`absolute top-8 left-3 z-10 grid h-7 w-7 -translate-x-1/2 place-items-center rounded-full border font-mono text-[10px] font-bold transition-all duration-500 sm:h-8 sm:w-8 md:left-1/2 ${
           revealed
             ? isDark
               ? isFocused
@@ -104,7 +104,7 @@ function TimelineCard({ edu, index, isDark, activeId, onActivate }) {
       {/* Alternating Card Wrapper */}
       <div
         style={{ transitionDelay: `${index * 80}ms` }}
-        className={`transition-all duration-700 ease-out ${
+        className={`min-w-0 transition-all duration-700 ease-out ${
           isLeft ? 'md:col-start-1 md:pr-4' : 'md:col-start-2 md:pl-4'
         } ${
           revealed
@@ -117,7 +117,7 @@ function TimelineCard({ edu, index, isDark, activeId, onActivate }) {
         <article
           onMouseEnter={() => onActivate(edu.id)}
           onFocus={() => onActivate(edu.id)}
-          className={`card-sheen group relative overflow-hidden rounded-2xl border p-6 text-left transition-all duration-300 hover:-translate-y-1 ${
+          className={`card-sheen group relative min-w-0 overflow-hidden rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-1 sm:p-6 ${
             isDark
               ? isFocused
                 ? 'border-sky-400/60 bg-gradient-to-br from-[#0d1c38]/95 via-[#081226]/95 to-[#060b16]/95 shadow-[0_20px_50px_rgba(14,165,233,0.18)]'
@@ -174,19 +174,19 @@ function TimelineCard({ edu, index, isDark, activeId, onActivate }) {
           <div className="relative z-10">
             {/* Top Bar: School Emblem + Credential Level + Status Badges */}
             <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-              <div className="flex items-center gap-3.5">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-white p-1.5 ring-1 ring-sky-400/35 shadow-[0_8px_22px_rgba(14,165,233,0.2)] transition-transform duration-300 group-hover:scale-105">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white p-1.5 ring-1 ring-sky-400/35 shadow-[0_8px_22px_rgba(14,165,233,0.2)] transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
                   <SchoolLogo type={edu.logoType} />
                 </div>
 
-                <div>
+                <div className="min-w-0 flex-1">
                   {edu.level && (
                     <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-sky-400 uppercase">
                       {edu.level}
                     </p>
                   )}
-                  <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-400">
-                    <span className="inline-flex items-center gap-1">
+                  <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-slate-400">
+                    <span className="inline-flex shrink-0 items-center gap-1">
                       <MapPin className="h-3 w-3 text-sky-400/80" />
                       {edu.location}
                     </span>
@@ -197,10 +197,10 @@ function TimelineCard({ edu, index, isDark, activeId, onActivate }) {
                           href={edu.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-sky-300 transition hover:text-sky-200 hover:underline"
+                          className="inline-flex min-w-0 max-w-full items-center gap-1 text-sky-300 transition hover:text-sky-200 hover:underline"
                         >
-                          <span>{edu.shortDomain}</span>
-                          <ExternalLink className="h-2.5 w-2.5" />
+                          <span className="truncate">{edu.shortDomain}</span>
+                          <ExternalLink className="h-2.5 w-2.5 shrink-0" />
                         </a>
                       </>
                     )}
@@ -263,15 +263,15 @@ function TimelineCard({ edu, index, isDark, activeId, onActivate }) {
                 return (
                   <li
                     key={prog}
-                    className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-xs font-medium transition-colors sm:text-sm ${
+                    className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-xs font-medium transition-colors sm:flex-nowrap sm:px-3.5 sm:text-sm ${
                       isDark
                         ? 'border-sky-400/15 bg-[#060c1a]/85 text-slate-200 group-hover:border-sky-400/30'
                         : 'border-slate-200 bg-slate-50 text-slate-700'
                     }`}
                   >
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <BookOpen className="h-3.5 w-3.5 shrink-0 text-sky-400" />
-                      <span className="truncate sm:whitespace-normal">{cleanTitle}</span>
+                    <div className="flex min-w-0 items-start gap-2 sm:items-center sm:gap-2.5">
+                      <BookOpen className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-400 sm:mt-0" />
+                      <span className="leading-snug">{cleanTitle}</span>
                     </div>
 
                     {isInProgress ? (
@@ -408,7 +408,7 @@ export default function EducationSection({ isDark }) {
         <div ref={timelineRef} className="relative">
           {/* Static Background Spine Track */}
           <div
-            className={`absolute top-2 bottom-2 left-4 w-px md:left-1/2 md:-translate-x-1/2 ${
+            className={`absolute top-2 bottom-2 left-3 w-px md:left-1/2 md:-translate-x-1/2 ${
               isDark ? 'bg-sky-400/15' : 'bg-slate-300'
             }`}
             aria-hidden="true"
@@ -417,7 +417,7 @@ export default function EducationSection({ isDark }) {
           {/* Active Scroll-Driven Laser Beam + Traveling Spark */}
           <div
             style={{ height: `${beamProgress}%` }}
-            className="pointer-events-none absolute top-2 left-4 w-[2px] -translate-x-1/2 rounded-full bg-gradient-to-b from-blue-500 via-sky-400 to-cyan-300 shadow-[0_0_12px_rgba(56,189,248,0.8)] transition-[height] duration-150 md:left-1/2"
+            className="pointer-events-none absolute top-2 left-3 w-[2px] -translate-x-1/2 rounded-full bg-gradient-to-b from-blue-500 via-sky-400 to-cyan-300 shadow-[0_0_12px_rgba(56,189,248,0.8)] transition-[height] duration-150 md:left-1/2"
             aria-hidden="true"
           >
             <span className="absolute -bottom-1 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-cyan-200 shadow-[0_0_14px_#38bdf8]" />

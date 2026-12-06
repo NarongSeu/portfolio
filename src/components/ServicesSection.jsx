@@ -59,7 +59,7 @@ export default function ServicesSection({ isDark }) {
                 key={service.code}
                 onMouseEnter={() => setActiveCode(service.code)}
                 onFocus={() => setActiveCode(service.code)}
-                className={`card-sheen group relative flex flex-col overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 ${
+                className={`card-sheen group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 ${
                   isDark
                     ? isHighlighted
                       ? 'border-sky-400/55 bg-gradient-to-br from-[#0b1830] to-[#070f20] shadow-[0_18px_42px_rgba(14,165,233,0.16)]'

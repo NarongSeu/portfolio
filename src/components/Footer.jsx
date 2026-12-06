@@ -70,7 +70,7 @@ export default function Footer({ isDark, onOpenResume, onLaunch }) {
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-10 pb-12 md:grid-cols-[1.2fr_1fr_1fr]">
           {/* Column 1: Brand + Bio + Live Status */}
-          <div>
+          <div className="min-w-0">
             <a href="#top" className="inline-flex items-center gap-3">
               {!avatarError ? (
                 <img
@@ -120,7 +120,7 @@ export default function Footer({ isDark, onOpenResume, onLaunch }) {
           </div>
 
           {/* Column 2: Quick Links 2-Col Matrix */}
-          <div>
+          <div className="min-w-0">
             <h3 className="mb-4 font-mono text-xs font-semibold tracking-[0.2em] text-slate-500">
               QUICK LINKS
             </h3>
@@ -144,7 +144,7 @@ export default function Footer({ isDark, onOpenResume, onLaunch }) {
           </div>
 
           {/* Column 3: Connect + Quick Actions */}
-          <div>
+          <div className="min-w-0">
             <h3 className="mb-4 font-mono text-xs font-semibold tracking-[0.2em] text-slate-500">
               CONNECT
             </h3>

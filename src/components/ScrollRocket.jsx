@@ -45,7 +45,9 @@ export default function ScrollRocket({ isDark, onLaunch }) {
   const strokeDashoffset = circumference - (progress / 100) * circumference;
 
   return (
-    <div className="fixed right-3 bottom-3 z-40 flex origin-bottom-right scale-[0.78] flex-col items-center gap-2 print:hidden sm:right-7 sm:bottom-7 sm:scale-100">
+    <>
+      {/* Desktop/Tablet Full Aerospace Scroll Rocket */}
+      <div className="fixed right-7 bottom-7 z-40 hidden flex-col items-center gap-2 print:hidden sm:flex">
       {/* Altitude / Scroll Telemetry Pill */}
       <span
         className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider backdrop-blur-md transition ${
@@ -179,5 +181,22 @@ export default function ScrollRocket({ isDark, onLaunch }) {
         </span>
       </button>
     </div>
+
+      {/* Compact Mobile Back-to-Top Pill (unobtrusive over mobile content) */}
+      {!atTop && (
+        <button
+          type="button"
+          onClick={handleAction}
+          aria-label="Scroll back to top"
+          className={`fixed right-3 bottom-3 z-40 grid h-10 w-10 place-items-center rounded-full border backdrop-blur-md transition print:hidden sm:hidden ${
+            isDark
+              ? 'border-sky-400/30 bg-[#0a1326]/90 text-sky-400 shadow-[0_8px_22px_rgba(2,6,23,0.75)]'
+              : 'border-slate-300 bg-white/95 text-sky-600 shadow-lg'
+          }`}
+        >
+          <ArrowUp className="h-4 w-4" />
+        </button>
+      )}
+    </>
   );
 }

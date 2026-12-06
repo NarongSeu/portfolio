@@ -243,8 +243,8 @@ export default function AboutSection({ isDark, onOpenResume }) {
   }, [isOrbitPaused]);
 
   const radarNodes = [
-    ...OUTER_NODES.map((n) => ({ ...n, radius: 39.5 })),
-    ...INNER_NODES.map((n) => ({ ...n, radius: 21 })),
+    ...OUTER_NODES.map((n) => ({ ...n, radius: 37 })),
+    ...INNER_NODES.map((n) => ({ ...n, radius: 20 })),
   ];
   const activeTool = radarNodes.find((n) => n.id === selectedId) || radarNodes[0];
 
@@ -263,7 +263,7 @@ export default function AboutSection({ isDark, onOpenResume }) {
 
         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           {/* Left: 3 Paragraphs + 4 Role Pills + Actions */}
-          <div className="max-w-xl">
+          <div className="min-w-0 w-full max-w-xl">
             <div
               className={`space-y-4 text-[15px] leading-[1.75] sm:text-base ${
                 isDark ? 'text-slate-300' : 'text-slate-700'
@@ -354,11 +354,11 @@ export default function AboutSection({ isDark, onOpenResume }) {
           </div>
 
           {/* Right: Animated 12-Tool Labeled DevOps & Backend Radar + Tool Inspector */}
-          <div className="flex flex-col items-center">
+          <div className="flex min-w-0 w-full flex-col items-center">
             <div
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={() => setIsHovered(false)}
-              className="relative aspect-square w-full max-w-[460px] select-none p-6"
+              className="relative aspect-square w-full max-w-[460px] select-none p-5 sm:p-6"
             >
               {/* Manual Orbit Pause / Play Control */}
               <button
@@ -490,17 +490,17 @@ export default function AboutSection({ isDark, onOpenResume }) {
 
             {/* Active Tool Inspector Pill */}
             <div
-              className={`mt-4 flex w-full max-w-[440px] items-center justify-between gap-2 rounded-full border px-4 py-2 font-mono text-[11px] transition-colors ${
+              className={`mt-4 flex w-full max-w-[440px] min-w-0 items-center justify-between gap-2 rounded-2xl border px-3.5 py-2 font-mono text-[11px] transition-colors sm:rounded-full sm:px-4 ${
                 isDark
                   ? 'border-sky-400/20 bg-[#081020]/90 text-slate-300'
                   : 'border-slate-200 bg-white text-slate-700 shadow-sm'
               }`}
             >
-              <div className="flex min-w-0 items-center gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
                 <span className="shrink-0 font-semibold text-sky-400">{activeTool.label}</span>
-                <span className="text-slate-500">·</span>
-                <span className="truncate">{activeTool.detail}</span>
+                <span className="shrink-0 text-slate-500">·</span>
+                <span className="min-w-0 truncate">{activeTool.detail}</span>
               </div>
               <span className="hidden shrink-0 text-[10px] text-slate-500 sm:inline">12 TOOLS</span>
             </div>

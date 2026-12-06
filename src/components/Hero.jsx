@@ -153,7 +153,7 @@ export default function Hero({ isDark }) {
         {/* 3-Column Mission Control Centerpiece */}
         <div className="grid items-center gap-7 lg:grid-cols-[285px_1fr_295px]">
           {/* LEFT: UPGRADED MISSION CONTROL CARD */}
-          <aside className={`card-sheen relative overflow-hidden rounded-2xl border p-4 backdrop-blur-md ${cardSurface}`}>
+          <aside className={`card-sheen relative min-w-0 overflow-hidden rounded-2xl border p-4 backdrop-blur-md ${cardSurface}`}>
             {/* Header with PROD/STG switcher + LIVE pill */}
             <div className="mb-3.5 flex items-center justify-between gap-2 font-mono text-[10px] tracking-wider">
               <span className={isDark ? 'text-slate-400' : 'text-slate-500'}>MISSION CONTROL</span>
@@ -313,7 +313,7 @@ export default function Hero({ isDark }) {
           </aside>
 
           {/* CENTER: 3D TILT CREW PASS ID BADGE (Midnight Navy + Sky Blue matching user's color reference) */}
-          <div className="flex flex-col items-center">
+          <div className="flex min-w-0 flex-col items-center">
             {/* Lanyard Clip */}
             <div className="h-3 w-12 rounded-t-md border border-b-0 border-sky-400/30 bg-[#0d1832] shadow-inner" />
 
@@ -415,7 +415,7 @@ export default function Hero({ isDark }) {
           </div>
 
           {/* RIGHT: DEPLOY.SH TERMINAL + 2 KPI CARDS */}
-          <div className="space-y-3.5">
+          <div className="min-w-0 space-y-3.5">
             <div className={`overflow-hidden rounded-2xl border backdrop-blur-md ${cardSurface}`}>
               <div
                 className={`flex items-center justify-between border-b px-4 py-2.5 ${

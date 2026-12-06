@@ -76,7 +76,7 @@ export default function CertificationsSection({ isDark }) {
           {CERTIFICATIONS.map((cert) => (
             <article
               key={cert.id}
-              className={`card-sheen group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-[0_20px_50px_rgba(14,165,233,0.16)] ${
+              className={`card-sheen group relative flex min-w-0 flex-col overflow-hidden rounded-3xl border transition-all duration-300 hover:-translate-y-1 hover:border-sky-400/55 hover:shadow-[0_20px_50px_rgba(14,165,233,0.16)] ${
                 isDark
                   ? 'border-sky-400/20 bg-gradient-to-br from-[#0a1428]/95 to-[#060c1a]/95'
                   : 'border-slate-200 bg-white shadow-sm'
